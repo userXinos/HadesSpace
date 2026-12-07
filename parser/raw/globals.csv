@@ -248,7 +248,7 @@ SP2BlueprintBoostPct,40
 AllianceInactivityChatAlertDays,7
 SecondResearchSlotPrice,100000
 ClonedAsteroidDistances,250!350
-MirrorShieldTickPeriod,40
+MirrorShieldTickPeriod,20
 MaxBlockedPlayers,20
 PermissionExpireDays,7
 DronesIgnoreBarrier,1
@@ -285,14 +285,14 @@ AllowModuleRefit,1
 AllowCustomDesigns,1
 CJBJH,1
 EventImgUrl,https://hadesstar.com/event_images/event-{0}.jpg
-PlatinumStars,Home_Star_21_Platinum!Home_Star_22_Platinum!Home_Star_23_Platinum
+PlatinumStars,Home_Star_21_Platinum!Home_Star_22_Platinum!Home_Star_23_Platinum!Home_Star_25_Platinum
 NumCrystalsForNameChange,1000
 CorpBaseScanCost,0
 DNExpeditionTime,86400
 DNRushCostsPerHr,27778!55556!83333
 DNRushCostsStagesDurationHr,72!72
 NumArtifactsOnQSGate,8
-QuantumArtifactBPReqs,150!600!2000!6000!15000
+QuantumArtifactBPReqs,150!600!3000!14400!48000
 QuantumUpgradeCosts,100000!500000!2000000!8000000!20000000
 MaxQuantumLevel,5
 MaxStarSystemLogEntries_QS,400
@@ -309,3 +309,9 @@ QSReplayMaxDuration,600
 QuantumArtifactBPCurrentRate,100000
 MinArtifactLevelForQuantum,5
 NoCompToAllyShield,1
+PurchasedArtifactDRSBonusPct,50
+MaxHydroInAsteroidAfterSectorBlast,200000
+QuantumArtifactBPRatePerLevel,100000!100000!100000!100000!100000!100000!100000!120000!140000!240000!320000!400000
+QuantumPackDailyBlueprints,100
+QuantumPackMaxedModuleCrystals,10
+QuantumPackMaxPendingRewards,7
