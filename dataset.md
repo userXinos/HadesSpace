@@ -41,7 +41,7 @@ etc; See #yellow_star_sectors
 - Once a ship has departed, you cannot change its course and must wait until it reaches its destination.
 - The Red Star Scanner can detect nearby stars that are going Supernova. Those stars usually have old planets with valuable artifacts, but are also guarded by Cerberus forces.<br>Other players can use their Red Star Scanners to gain access to the same stars.
 
-Collections: 28, entities: 611, fields: 4742.
+Collections: 29, entities: 628, fields: 4858.
 
 ## Content
 
@@ -52,20 +52,21 @@ Collections: 28, entities: 611, fields: 4742.
 - [blue_star_sectors](#blue_star_sectors) — 1
 - [capital_ships](#capital_ships) — 62
 - [cerberus_stations](#cerberus_stations) — 18
-- [dark_modules](#dark_modules) — 115
+- [dark_modules](#dark_modules) — 117
 - [dark_red_star_sectors](#dark_red_star_sectors) — 1
-- [distinctions](#distinctions) — 25
+- [distinctions](#distinctions) — 28
+- [drs_leaderboard](#drs_leaderboard) — 6
 - [globals](#globals) — 1
-- [iap](#iap) — 16
+- [iap](#iap) — 17
 - [languages](#languages) — 10
-- [light_modules](#light_modules) — 115
-- [modules](#modules) — 112
+- [light_modules](#light_modules) — 117
+- [modules](#modules) — 114
 - [planet_levels](#planet_levels) — 1
 - [planets](#planets) — 39
 - [player_default_names](#player_default_names) — 1
 - [red_star_sectors](#red_star_sectors) — 1
 - [regions](#regions) — 1
-- [spacebuildings](#spacebuildings) — 23
+- [spacebuildings](#spacebuildings) — 24
 - [stars](#stars) — 11
 - [static_object_names](#static_object_names) — 1
 - [steam_prices](#steam_prices) — 6
@@ -1676,6 +1677,7 @@ ___
 | Activation delay (BS) | 5s |
 | Cooldown | 10s |
 | Effect range | 360au |
+| Reusable in QS | Yes |
 | Cooldown (WS) | 1h 40m |
 
 ### TID_SHIP_OMEGA_DRONE
@@ -2275,6 +2277,7 @@ ___
 | Activation delay (BS) | 5s |
 | Cooldown | 10s |
 | Effect range | 360au |
+| Reusable in QS | Yes |
 | Cooldown (WS) | 1h 40m |
 
 ### Cerberus ghosts
@@ -3008,6 +3011,7 @@ ___
 | Activation delay (BS) | 5s |
 | Cooldown | 10s |
 | Effect range | 360au |
+| Reusable in QS | Yes |
 | Cooldown (WS) | 1h 40m |
 
 ### Decoy drone
@@ -3017,6 +3021,7 @@ ___
 | Name | Decoy drone |
 | Description | A defensive Drone with no weapon. Will stay at its target location until its Hull is depleted, or its activation timer runs out. |
 | Portrait | portrait_AlphaDrone |
+| Type of additional new slot | + Shield, + Combat |
 | Upgrade Cost | 0 |
 | Upgrade time | `0` |
 | Hull strength | 4 000, 5 000, 6 250, 7 800, 9 800, 12 200, 15 000, 19 000, 24 000, 30 000, 37 000, 46 000, 58 000, 70 000, 90 000 |
@@ -3487,6 +3492,11 @@ ___
 | Field | Value |
 | --- | --- |
 | Name | DecoyDrone |
+| EnableQuantum | 1 |
+| Description | The Decoy Drone gets a short fuse instead of its normal lifetime. If it survives until the fuse runs out, it explodes and deals Area Damage to all enemy ships in range, based on its maximum Hull. If it is destroyed before that, it does not explode. |
+| DroneExtraModule | DecoyDroneDetonator |
+| DroneLifetimeSec | 15 |
+| DroneLifetimeSec (WS) | 24 |
 
 ### D_Supress
 
@@ -3517,8 +3527,15 @@ ___
 | Field | Value |
 | --- | --- |
 | Name | MirrorShield |
-| Activation delay | 2s |
-| Activation delay (WS) | 20m |
+| EnableQuantum | 1 |
+| Description | Part of the damage the Mirror Shield deals back ignores enemy Shields, including Alpha Shield, and is applied directly to the hull of enemy ships in range. |
+| Activation delay | 1s |
+| Activation delay (WS) | 10m |
+
+| lvl | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- |
+| MirrorPiercePct | 5 | 15 | 30 | 50 | 70 |
+| MirrorPiercePct (QS) | 5 | 10 | 20 | 30 | 50 |
 
 ### HydrogenUpload
 
@@ -4103,6 +4120,18 @@ ___
 | --- | --- |
 | Name | QBBarrage |
 
+### DecoyDroneShield
+
+| Field | Value |
+| --- | --- |
+| Name | DecoyDroneShield |
+
+### DecoyDroneDetonator
+
+| Field | Value |
+| --- | --- |
+| Name | DecoyDroneDetonator |
+
 ## dark_red_star_sectors
 
 ### dark_red_star_sectors
@@ -4385,6 +4414,98 @@ ___
 | Description | This player has completed all objectives in the 2025 Completist Event. |
 | icon | ![icon](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAMAAAAp4XiDAAADAFBMVEUbMTsrSFQkSloAAAA1ODs/SEsrQ0o3Qkg4GBAoMzsBAQMFAAAGBgczGxk0X24HNkYxIB9MaXELCAkaGRskKTARAAAQOEQuLC4GGSMJAQMoHSAPAQIkBgMqIiUgBAIaAgUuISExJiczDQYDAAI/LCooCQguKSspGBchCgtdMh81T1guGxueZz1kNCAUQU9CMC9HLSkqEBBGY20/JyU3KigQSVxET1QvCgZJMzEaFho0IB9DNTM9HRyTYD2qbkFxPyUUAQRLIBNIJiFOODU2GRhUJRYOWnMqBwMYN0MtMTQwEhCARCU3Rk8sOEE0VF/PpVsvIyY+EwhDGg4jISYjGhuWUC1RMCTEjVYpKzJmPikCCRS98PFVXF1ddX0nJit/TC2DUjNhKxd0Ry3bvW8PCg4+XGjGf0a3dEHp//94VTg1LDCpZTwYhKc1PUT1//+d8flcf4cVUmU4EwoRbIpc1u6HUC3Lm1q3+v+MVzT+//5PfY3Eh0lMbnaHY0HA7uQOZYJ40dk6JSOk19PT/v+bWjW6ZT5APD5JSkrRqmW1fEpRUVBGQ0PDbEIhLDFmWU4bJy09bX0BEh5ReIJXZmt9fnp9h4YoWmpsxdCKv793yNHu/vwXeZmJycsml7vf/v4up8rI/P4cGyKxXThSPjxYSUHIc0jOiFO6iFBZVlWkiWFCWWF6dWhVipVKlaZhbnQ/hpxvgYeKjop2lpouZnp7v8Nmq7No6PO25t+b4+SQ+f42NDHV+PKmVjNwNR4SEBXfyn1XOytlYmAhTV4IJjRSn65dxNV74Oabzco6stWjwLcsboR4tbqt9P1Cw+S8zsi+h1nUtWy+l2OyazyNeWXUs2TFllCip5tU0Nx0aWMeYni5vqkEGyZ9oqCOoptrjpDB+PlXrLqK7faMtLXp/fVzYlCUbk6mc0cfPUeAalQ7gJWhr6Qoc43R7OKq6Oikz8p46fqJ2N3XpGzUuYPXl1SgmY6xqIGGmZRroaS82c1R5vHo0I3t1o9dt8dal5vg49igoXm/txvSAAAAyXRSTlP+/v4T/f3+/v79+vac+P799gDN9Pn5zKDf/////////////////////////////v////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////7///////////////////////////////////////////////////7hdoJHAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAIm0lEQVRIx03Wd1STWRoH4I8acFjUcXb3EBJIAkkIIRBCKEmoIQhICR0x9F6kKr1IUXobOogII1IVAVEQBBFU7L33it2x67TdeW/g7NkfJ/z1PXnLvckJtlpOZc2qVav+gaIkoispKa1bZ6izFCpBE4VA0NCA/xSKu4a6itxqTO5HAzMDbSOhUGhuLhKZm4NAMTRcR6FQNaimVEoKxdSeQCCYurtTNDStf5TDVAS2ZgZstrCAuataWySiG0KQMNShUnWoFCAg7AmaGgSKO4Vg/U81FWzVLltbNlvbSFR9uxpPZ9JFonUpiOmso1CpFCrBlEo1RZ0R7CkUew11NfUfMMEuqKKtbcS+fpTEpzOZ5iIlm5AQJSUPD2iICg1palKpIDTgZW2trqb2A2YLxIzNLuj7LCjg073odJGdXUiInZ2NjY2Hh7u7ewqBgDqzhw1Yq4NQk1aBzrT53Ve4fDyTL7Kb9rCxg9gsIw+KKdqDBpT7P2Jmpg076zYgk5hGLNY0iwUgJASe91BSSkENwlT2aJ5lYrbLDG1Mm0/W5roZsRhCIYsVGmRlZcViMfxsUjzc0UhUKlqAhvUSMbA1E6DxjQoKjIQ+QnM4mpie3bsrt12OiouyZKRADVMq2oOpKVRRV9NCRGAAhF1QIBQyzEl8vrkPiN3bfomDWFp4UKiGhho6cAfQNFBFawWmbYYEt0BoZC7kM9GSc3sqQRzeKg2DQkXPa1pbwwsJRKAtLteILeTz8Hg67Fh4obIShLe391bvjIxQJR30PJyIdHYtRLhoEjabROKT8Ew6HH/MJxBS4p2a6uRko6NpvbRd9PwyMfPx8TEikUh4VIXJvNCD2jp8Oc7bCYVliM4DoqWlFu4lbYztN+vD5rpJBYTp9yEysnLb4QyGj/f09LRVUKoSIl5EGo/oNenGm1EDYqbNJf9PuDH7w9J6IqN+8RMZWjmFsFhWqQwdNLZ6+ExXF2+G58lbgZFjueRl4oUnutl+vFqa5hsZx+YzbZxCQkLgWKFMuJoW/IXzeDMbNmzAaLFIEPHIEGP5V36/WJqWHRlcwOfTnabtGCy/IB/YKC9cOj6An39GxI1IIhFJeCItVmD78UjYxbTsstkCPonu48Tw87MKDiV5wduHa62Qgjt3MGIsDfUFKJAmELz4IywsTPxJz4BLxtMNU4NCQ4OCg8zDUZbB/DwWCEQaNxq5ovjLH0eOhF0Vx3DJRLyXjp9eUIZFcLCfTng4nckDMD+/0lgfqiwJcuykoKL6dxAXw3oFZCIR1sFc1NOzyAgO5vNm8DRaTQ2mb7x2+2uMSKO5Ed3IZJp8cYmgH0BpadgLLo3mSSPidWJ69QDp+XFpgQBWAtjR+hjzpAUS3YhEYqx8RUX3x9LSUrH4UrdgkkabpHl5GZVZWlrqWVrQquZXSkHz+JPzWBdRmvVQpOLKh7Q0X9+eZyXFk46T8o6eRK/cyDhAlt0O+sZbtu9sljx50gbEk4hHIr64vPxS2iVf3wu+T4Gsd5QPDPTsmr0WFRVlGZebvGXjznwAU1NTpzCep6dnYKBjvLOJ/+AHXyT6+xTkHSFVNVVVnv3iqMuXLaOSTp6QtHU8kOS9Gf8L6wqsCQxcr4wzqS/vv9Dr21tW9tQkHgllDDJfLa6sjCrL/iJpa5uS5OWNFz48jXWthyijItUXFhfLFi2flePiXRyrqjAHiL7ipcjIyOxraf+JnsrLy2sfazm2H6sB4OICpOTZogVE76mJs7IylHj+XB+OYcvgp8jsHrH4tmQ8L6+w/cDL103YTy5S4azQXZZhAYdg0efsUoVhDlKwaePJb9cis8VXL14sHB8vXGjZ9/p0E+Yi44zDOTubxOfqBVsAeqoLFRxASMHm9DeXtmWniUuv3n7z5t3Cy9P7989hiq4RESa6ugryMUFBwaHBFn2K0hmSpeBsdGbbq7KobF/x1S/f333bA6JJFnOtrY3gcCKcXfxC4SsyNBf33GGppZ0IJHR0nlq07L0mFv/31PdTo3fvBTTpYqpZOTk5nAgZ/1AGg8GyinGRDg0gESoUPXjQeUpva1Rvb3b/q9u379273jgyhMlwODkRA666FXYgGFYxMskInEvsyISjOyt5+/Zu7la4m5evJCXd/zrceL3RBFNEbbnq6ir6wIcWqjRt2r7j3KOihISios5Eydv85r9yMzJSM7xfJI2+utcYwOGYYMq6EBkZWZnZEBYDqrzece7XzoS2qcJ33wsnJvKbm/cEB6WmBjm9GB0OGKrnDDUcxTBFRV1XWVlZfVsrn9nZ0MGTB9Oj2zok/uHcb+/fH28tXLjb/yw3NybmZkDA0JBrfcPQTQyTkXF1nTOGzCXf2r7jOKypozM9UTG+ZQJuVEvLgcd37yfl5AQMD8Pk9YM3b1ZjMk2yc3Nz+sbJ0r0mdiREF3U+SDwrmchvXWg5cGzv3j17suqSAoZHGhoaG64M3uwrxmRvNd26dWvLlk0bpVNHF6UnJj46cSK/dezMEtiTVBcQkHO9sXGkYfDo0b6SYkw/GbIWrQmmTihKPwTP3zjeunD+8YFjx/bue5mVlTT8dWTk+ufPIPrKFcq74UvDWHoSm88mZHakHzp4cPONG8f/HJPW2LcvKwt1FRBQX99w1L+vr7y8vLoE01+7PERmNIDfEGge+/Phw4cAQNTWJcHdGBio9/f3V8DhFEpwNRi2ZRP0VJTZhsDBExP5+a2t7WfG7itip5s4o3W1tbUcjuvAgP+AieJzFxdchcsaTGU73PA2qPDrbwffSibeN7eOtZ95OEybueOA5dyvq1NduhwmCoo4KBIvX6WCyf3rfUJm56FDiY8SJVNw2sfbF1rOvBuVrdethU9HraoqB91AEwgOV4KTXw8/rlbL/XvkfGF+e3v7+fMtB848fgxX/NW90ftf61RVXeHtdeEDC8HhlJXl5X9aoyK3+m+vLLTRoI63HQAAAABJRU5ErkJggg==) |
 
+### Dark red star champion
+
+| Field | Value |
+| --- | --- |
+| Name | Dark red star champion |
+| Description | This player finished 1st on the highest level Dark Red Star leaderboard at the end of a season. |
+| Icon | Distinction_DRSTopWinner |
+
+### Dark red star winner
+
+| Field | Value |
+| --- | --- |
+| Name | Dark red star winner |
+| Description | This player finished 1st on a Dark Red Star leaderboard at the end of a season. |
+| Icon | Distinction_DRSWinner |
+
+### Dark red star top 3
+
+| Field | Value |
+| --- | --- |
+| Name | Dark red star top 3 |
+| Description | This player finished in the top 3 of a Dark Red Star leaderboard at the end of a season. |
+| Icon | Distinction_DRSTop5 |
+
+## drs_leaderboard
+
+### DRS7
+
+| Field | Value |
+| --- | --- |
+| Name | DRS7 |
+| DRSLevel | 7 |
+| ArtifactPoints | 0, 0, 0, 0, 0, 0, 10, 20, 40, 70, 120, 200 |
+| RewardPlacements | 1, 5, 10 |
+| RewardCrystals | 50, 20, 10 |
+| MaxEntries | 20 |
+
+### DRS8
+
+| Field | Value |
+| --- | --- |
+| Name | DRS8 |
+| DRSLevel | 8 |
+| ArtifactPoints | 0, 0, 0, 0, 0, 0, 10, 20, 40, 70, 120, 200 |
+| RewardPlacements | 1, 5, 10 |
+| RewardCrystals | 60, 25, 10 |
+| MaxEntries | 20 |
+
+### DRS9
+
+| Field | Value |
+| --- | --- |
+| Name | DRS9 |
+| DRSLevel | 9 |
+| ArtifactPoints | 0, 0, 0, 0, 0, 0, 10, 20, 40, 70, 120, 200 |
+| RewardPlacements | 1, 5, 10 |
+| RewardCrystals | 70, 30, 15 |
+| MaxEntries | 20 |
+
+### DRS10
+
+| Field | Value |
+| --- | --- |
+| Name | DRS10 |
+| DRSLevel | 10 |
+| ArtifactPoints | 0, 0, 0, 0, 0, 0, 10, 20, 40, 70, 120, 200 |
+| RewardPlacements | 1, 5, 10 |
+| RewardCrystals | 80, 40, 20 |
+| MaxEntries | 20 |
+
+### DRS11
+
+| Field | Value |
+| --- | --- |
+| Name | DRS11 |
+| DRSLevel | 11 |
+| ArtifactPoints | 0, 0, 0, 0, 0, 0, 10, 20, 40, 70, 120, 200 |
+| RewardPlacements | 1, 5, 10 |
+| RewardCrystals | 90, 45, 20 |
+| MaxEntries | 20 |
+
+### DRS12
+
+| Field | Value |
+| --- | --- |
+| Name | DRS12 |
+| DRSLevel | 12 |
+| ArtifactPoints | 0, 0, 0, 0, 0, 0, 10, 20, 40, 70, 120, 200 |
+| RewardPlacements | 1, 5, 10 |
+| RewardCrystals | 100, 50, 25 |
+| MaxEntries | 20 |
+
 ## globals
 
 ### globals
@@ -4634,7 +4755,7 @@ ___
 | AllianceInactivityChatAlertDays | 7 |
 | SecondResearchSlotPrice | 100 000 |
 | ClonedAsteroidDistances | 250, 350 |
-| Activation delay | 2s |
+| Activation delay | 1s |
 | MaxBlockedPlayers | 20 |
 | PermissionExpireDays | 7 |
 | Drones ignores the Barrier | Yes |
@@ -4669,14 +4790,14 @@ ___
 | AllowCustomDesigns | 1 |
 | CJBJH | 1 |
 | EventImgUrl | https://hadesstar.com/event_images/event-{0}.jpg |
-| PlatinumStars | Home_Star_21_Platinum, Home_Star_22_Platinum, Home_Star_23_Platinum |
+| PlatinumStars | Home_Star_21_Platinum, Home_Star_22_Platinum, Home_Star_23_Platinum, Home_Star_25_Platinum |
 | NumCrystalsForNameChange | 1 000 |
 | CorpBaseScanCost | 0 |
 | Expedition time | 1d |
 | DNRushCostsPerHr | 27 778, 55 556, 83 333 |
 | DNRushCostsStagesDurationHr | 72 |
 | Artifact Storage Slots | 8 |
-| Unlock blueprints | 150, 600, 2 000, 6 000, 15 000 |
+| Unlock blueprints | 150, 600, 3 000, 14 400, 48 000 |
 | Upgrade Cost | 100 000, 500 000, 2 000 000, 8 000 000, 20 000 000 |
 | MaxQuantumLevel | 5 |
 | MaxStarSystemLogEntries (QS) | 400 |
@@ -4693,6 +4814,12 @@ ___
 | QuantumArtifactBPCurrentRate | 100 000 |
 | Quantizable minimum artifact level | 5 |
 | NoCompToAllyShield | 1 |
+| PurchasedArtifactDRSBonusPct | 50 |
+| MaxHydroInAsteroidAfterSectorBlast | 200 000 |
+| QuantumArtifactBPRatePerLevel | 100 000, 100 000, 100 000, 100 000, 100 000, 100 000, 100 000, 120 000, 140 000, 240 000, 320 000, 400 000 |
+| QuantumPackDailyBlueprints | 100 |
+| QuantumPackMaxedModuleCrystals | 10 |
+| QuantumPackMaxPendingRewards | 7 |
 
 ## iap
 
@@ -4878,11 +5005,11 @@ ___
 | DisplayOrder | 20 |
 | SteamPrice | USD10 |
 
-### Hades' star premium
+### Hades' star platinum
 
 | Field | Value |
 | --- | --- |
-| Name | Hades' star premium |
+| Name | Hades' star platinum |
 | Description | TID_MOBILE_SUBSCRIPTION_DESCR |
 | GooglePlayName | com.hadesstar.sub |
 | Model | hydrogen_pack_3 |
@@ -4890,6 +5017,19 @@ ___
 | RefPrice | 10 |
 | DisplayOrder | 15 |
 | SteamPrice | USD10 |
+
+### Quantum pack
+
+| Field | Value |
+| --- | --- |
+| Name | Quantum pack |
+| Description | LIMIT ONE PER ACCOUNT<br>{0} Quantum Blueprints every day, and a special Link Gate look in your Quantum Star. |
+| GooglePlayName | com.hadesstar.qpk |
+| Model | crystal_pack_4 |
+| PremiumCurrencyAmount | 3 000 |
+| RefPrice | 20 |
+| DisplayOrder | 85 |
+| SteamPrice | USD20 |
 
 ## languages
 
@@ -5148,6 +5288,9 @@ ___
 | Field | Value |
 | --- | --- |
 | Name | DecoyDrone |
+| EnableQuantum | 1 |
+| Description | The Decoy Drone launches with a Shield on top of its Hull. The Shield regenerates very slowly on its own, but a nearby LIGHT MIRROR SHIELD can restore it, even after it is depleted. |
+| DroneExtraModule | DecoyDroneShield |
 
 ### D_Supress
 
@@ -5178,8 +5321,16 @@ ___
 | Field | Value |
 | --- | --- |
 | Name | MirrorShield |
-| Activation delay | 2s |
-| Activation delay (WS) | 20m |
+| EnableQuantum | 1 |
+| Description | Each time the Mirror Shield deals damage back, it also restores Shield Strength to friendly ships in range. The amount is a percentage of the damage dealt back, split evenly between all friendly Shields that can be restored. Only Shields that are still active can be restored. No effect on Alpha Shield, Motion Shield or other Mirror Shields. |
+| Activation delay | 1s |
+| Activation delay (WS) | 10m |
+
+| lvl | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- |
+| MirrorShieldRestorePct | 15 | 25 | 40 | 60 | 100 |
+| MirrorShieldRestorePct (QS) | 5 | 10 | 15 | 20 | 30 |
+| MirrorShieldRestorePct (BS) | 5 | 8 | 12 | 17 | 23 |
 
 ### HydrogenUpload
 
@@ -5755,6 +5906,18 @@ ___
 | --- | --- |
 | Name | QBBarrage |
 
+### DecoyDroneShield
+
+| Field | Value |
+| --- | --- |
+| Name | DecoyDroneShield |
+
+### DecoyDroneDetonator
+
+| Field | Value |
+| --- | --- |
+| Name | DecoyDroneDetonator |
+
 ## modules
 
 ### Cargo bay extension
@@ -6278,6 +6441,7 @@ ___
 | Description | A defensive Drone with no weapon. Will stay at its target location until its Hull is depleted, or its activation timer runs out. |
 | Portrait | portrait_AlphaDrone |
 | Model | DecoyDrone_DrkNeb_lv1, DecoyDrone_DrkNeb_lv1, DecoyDrone_DrkNeb_lv1, DecoyDrone_DrkNeb_lv2, DecoyDrone_DrkNeb_lv2, DecoyDrone_DrkNeb_lv2, DecoyDrone_DrkNeb_lv3, DecoyDrone_DrkNeb_lv3, DecoyDrone_DrkNeb_lv3, DecoyDrone_DrkNeb_lv4, DecoyDrone_DrkNeb_lv4, DecoyDrone_DrkNeb_lv4, DecoyDrone_DrkNeb_lv5, DecoyDrone_DrkNeb_lv5, DecoyDrone_DrkNeb_lv5 |
+| Type of additional new slot | + Shield, + Combat |
 | Upgrade Cost | 0 |
 | Upgrade time | `0` |
 | Hull strength | 500, 600, 700, 800, 1 000, 1 200, 1 400, 1 600, 1 800, 2 100, 2 400, 2 700, 3 100, 3 500, 4 000 |
@@ -6418,8 +6582,8 @@ ___
 | Effect duration (BS) | 45s |
 | Damage mirrored (BS) | 300% |
 | Damage mirrored (WS) | 300% |
-| Activation delay | 2s |
-| Activation delay (WS) | 20m |
+| Activation delay | 1s |
+| Activation delay (WS) | 10m |
 | icon | ![icon](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAuCAMAAABd9bpjAAAAUVBMVEVMaXFU3elS2+ZR2uVU3upT1+FU3elb6+1V3upT3OlU3elU3epU3OhV3ulV3upU3OhS3OhT3+tV3upU3ulU3OlU3eha7PhZ6fVY5vJc8P1X4u68qBzGAAAAFnRSTlMA8i4YQQ7NAv4hu3mHsd9uOEqjZJvZlf+3BAAAAAlwSFlzAAAOxAAADsQBlSsOGwAAAhxJREFUSMedVtuygyAMDFoF71otAf7/Q0+IaEWtMwceWkxcN4lhI8C+JMipVjX9RTYyTZHt65SQ1c7aK8RaV2fef0HIRmj8DEX8QAnF8EEtGnnGkKdDFE1xjYBcjUDsLs/KSzTlHf0acmmwzOOIPWKRtwjGyCXGEHWJrv0BCKDWYfmNTcIbTUDImxUwBt8bRMJgzPLAEXgWY4YVQ8mJL2c+Zue1ujh6kYV9p8UYtrlw6rTMZ8OMQnd+K2FS2G6ElVEGzWEhGarN26KafENAZ/t8hygcxtdhjQOqHZL3lmlGhQ3TSYboV/zGXpohkgNqUI1kbbVgW2DxkGOBA4Q7FCqhW9qV9s2XefXEUuV809uWvgxm9rTFR2XwCwKZ8nWTMBsq7mB9XBSmdq/fkJfTjb+rEnaAxVP5Yuj6KbBac1kpjQVqnwrXYnqCTFxXn0wNvW03kifIRtPaHnxwnMnEsf6AEA1n41MHZWeAoufueXqV1Il9ATBblQJJCCwh/YQiJ7zKhIZJaMuE5j8dMecOosky6dz5iMUHORckzWPA0O9IYtwXp4N8lAv/nM6gags+zFC0Ck1X7c4gF0dRYsdMk2ElGkuaH/NBuoMoHaVvDSYQ7RS7Dm/SdxJYTomJAsUX8RXYi4yvRLQOFLGMx8MiGGAQYoBDhvGwuBlJtKmqEyIaSXeDT8aA8+C7Ha/R7jpeU4Z4yqdCygfJPz57/gAwyjTvKY+5aQAAAABJRU5ErkJggg==) |
 
 | lvl | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
@@ -6647,6 +6811,7 @@ ___
 | Name | Leap |
 | Description | Initiates Teleportation to the target location of the nearest friendly Drone engaged in combat - anywhere in the Star System. Engaged in combat means the Drone is actively firing on an enemy target, or is fired on by an enemy target. If there is no ally Drone engaged in combat, or no valid move target, Leap cannot be activated.<br>Leap activation is cancelled if the target Drone is destroyed before the jump.<br>If the jump completes, Area Damage is applied around the owner ship. |
 | Description (WS) | Initiates Teleportation to the target location of the nearest allied Battleship or Drone engaged in combat - anywhere in the Star System. Engaged in combat means the allied Battleship or Drone is actively firing on an enemy player target, or is fired on by an enemy player target. Combat with Cerberus ships does not apply.<br>If there is no ally ship engaged in combat, or no valid move target, Leap cannot be activated.<br>Leap activation is cancelled if either the target ally ship or teleport destination is destroyed before the jump.<br>If the jump completes, Area Damage is applied around the owner ship. |
+| Description (QS) | Initiates Teleportation to the target location of the nearest allied Battleship or Drone engaged in combat - anywhere in the Star System. Engaged in combat means the allied Battleship or Drone is actively firing on an enemy target, or is fired on by an enemy target.<br>If there is no ally ship engaged in combat, or no valid move target, Leap cannot be activated.<br>Leap activation is cancelled if either the target ally ship or teleport destination is destroyed before the jump.<br>If the jump completes, Area Damage is applied around the owner ship. |
 | Red Star Level | 8 |
 | Type | Activated |
 | Activation delay | 5s |
@@ -8511,6 +8676,7 @@ ___
 | Activation delay (BS) | 5s |
 | Cooldown | 10s |
 | Effect range | 360au |
+| Reusable in QS | Yes |
 | Cooldown (WS) | 1h 40m |
 | icon | ![icon](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAMAAAAp4XiDAAAAXVBMVEW9/6q4/562/524/563/522/5u5/6BMaXG//5O4/5+3/564/5+2/5y3/563/563/523/563/5+3/564/5+4/5+2/5u3/563/563/563/563/57H/6zK/6/E/6m+/6TGJSYVAAAAG3RSTlMB7C/CZw3+AAP6tNYkkXU886gHzU4ZXIZDnuABB4mWAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAC6klEQVRIx81WaROjIAzlElQub7EW/v/P3IBotdfM9sPOpjPtWIiEl5fkISHKUkQrlJuMXmoqb7hpKrCmwTdJ63Zmk1NF2hT3IgRfBZk0lZivd/g82x1s5VhSzQj4lQghQXTPPax43mBZt4uejTEsmjHzvLR1f2u4Bz/Pe03gkEJX/u6bHo53quvEGys75djc9g1srHSB2jXgesqhRoNQz4aOhUJNNQ5riziXSsD/XddBmOKtwUu6GAASSnKOet/UTB1L25sPux6lWN34HhG53j2merKq+HAIvKtQFkDF/r5KgkTB+gqw9aGRdNGGDc4RMkYjhLhhYmZpqWwCgLpWPStERLmzpu2rEGIKvA+c8yob5yF4HxMTQiVbY7vkgFKkcDLgCCnAGDb6nMbAK2BATyEDNoEaN6ONBvstulEpYq0bNnOWEDV2D+DSz5GNhM5HkBNP8tPT4jWPO+TXPeKv7d+7oM+EQS8uae3rgejhiHJ+ErvHSBCoK62XaFpDtbFpsGRPTdqIRMxFOTqzQNEDk+5b5d53W2O13mIZu+RYQkiitDOUTmSS3wgie0rraDS1jornRUxnmzyGSGQfbkAkM1lSFAUUW5mJ1MEjsRPTLY1vBSoPAjGgKq6ZHcvv0HbKmhoD0RnCQU5jQuEK79ky+5AYJxnwLy5bYMaq7ntg5WhZDmy/PqatZvn6uS5iX9mub+aW3o7rJ5DpFeQD4/4Kcp1BLlMxOqZjKrm/ZHFLZYipXIxLoJaZMHsVExs7ChBmZwy052lwZCwy0dDvtPyJ/P95IR/d7LkpvXdB30ArX1vfpcEScuqvlqg3Dfbcxmm/ESR3cQ8zAEMbr69tPA8L+RgW4Tws+GNY9MewOI+kdokdBUbSPpOcGxjoh+tI+mHw/TBez0P8E8jgeh7ir1LhUx4PqXAVJG87U/ckSC6yJ6ZgmedD9UC1geyR+Cp7NnHFsriKKXhRV2sWV1MWVxcJF+f4i4QD/XCRcH8Apw9pHWVJiroAAAAASUVORK5CYII=) |
 
@@ -8762,6 +8928,39 @@ ___
 | Damage per second | 60 |
 | Additional damage | 200 |
 | icon | ![icon](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAABICAMAAACDWFYkAAAASFBMVEVMaXH6s8X7tsf+tsj7tsf7tsf7tcf8vMT7tsf7vMj7tcf6tMX7tsf7tcb7tsf7tsb6tcb4s8X8tsf/vtD/ydv/usv/wtT/xthe3xeqAAAAEnRSTlMAOm4X9rXGBvsDVXzgl9KsiyrpfciFAAAACXBIWXMAAA7EAAAOxAGVKw4bAAADIElEQVRIx+1XXZejIAxFpBoELQWj//+fbkKogp05pz17Zvdl7sOMDVzzRUJUSlnl4ptwtJkxqtsOYOCEAdlxEcJ+o82FsgHuFdYklLTWUoStpuDy6E48wk56YA+NcMGGkobyQwR6NTGaVTfCIb1Q7BM1pRJ+QTlRUSrhF5QPDUMf5hNhSOx+Ghqhb92HWIdzT5KK1AhjE+Q1pUipQgbvxZQhzyI0MaX1SbFqWrz3CNEz2AtfcDxHQPq7TOXAiKZpNdi3Xp5x6dGsUxULVvSkHOGXVJSEPSm25nyu5R9QrNKGQIed/3GtgCk4nsuirkosIi/lLERTFRZtzpniRYyXElszNnrdvlbYSbDJ47XEvHYEfU+AwVUICOkua/6rErMchNTXcekTO26/KTGuCaFURSKU7+vlYy2/lF/KT1N+/iSjnzRhmqmkna7gqHxnWbt2/s9qX410ncDRhc6WdBHQ5TEcjd8gdZwCuI4Hh4A2GWn9owpbNJ3loHTJbG5s4DaTOg6Z7UzcgkSpHxIuYqJLBrvqDqHHDk1y8mPBNNDlwHYBDyfZqSXi0MSYojxgXMQFGnVgyhQeJR5ZRm/cnWpuEZqJdtbMePDAwcvVawI15O5KIRcwtEaQy09jfUy3/krpbyn6w9XECikkWOwysLnLxUM/3QamWIYUULLrqc2qGTHbZc8Q22wZ4px1Zx/6nAotJnAQLzrK4aAkZHN1TtJMN04nwc5+Eudx3hWPnGqKigS3oztrVgbYZV65bxIvO5ynchDL4nbPPlIowKhYUsEU0T9SxgpiHMVioeQkRQVlhmJKWvK79HmQdda/JKHkqQtUfKVc3W8p8T9SjhnU/qCWyR+Y3qOMBg+Y8T3Kco6gyxsUdrg7J91Ozuvfu08NVJVjiT7XZFMvXJe+nDGlqAFHhTTPBi4rmpaBi81ewIUFPCHTJpqbIqqZJ/WQm6bnmf219nma97lNBp7rySZNNZYCf9NoICuH7oKBbAHNHz/EAMwV7Mi2PN1z22+/sOR7ipu/fAlEdKW5yaAPuWHDC04pojRGcjCc7R5eOn91F0Dg3X8AUDNuM7NyBBIAAAAASUVORK5CYII=) |
+
+### Regenerating shield
+
+| Field | Value |
+| --- | --- |
+| Name | Regenerating shield |
+| Description | A shield that is always active and can regenerate over time.<br>The shield only starts regenerating after it has stopped receiving damage for an amount of time equal to the REGENERATION DELAY. |
+| Red Star Level | 1 |
+| Unlock blueprints | 0 |
+| Type | Passive |
+| Regeneration delay | 10s |
+| Full regeneration time | 2m |
+| Regeneration delay (WS) | 1h 40m |
+| Full regeneration time (WS) | 20h |
+| icon | ![icon](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAtCAMAAADbYcjNAAAAXVBMVEVc5fhT3elV3OlZ6PRX2udS0uhX5PBMaXExzeBV3upU3OdU3upU3ehV3upU3elU3ehU3ehT2+dT2+dU3OhU3ulU3OhT3OlU2+dU3uhU3OdV3upb7PlV3+tc8v5f9v8vbSDHAAAAG3RSTlMCGyL+Ewn8AAH5M+bS73drW4K5xzqQSKgqntlXyIlYAAAACXBIWXMAAA7EAAAOxAGVKw4bAAACZ0lEQVRIx62Wi3aDIAyG0VQuCt5vleL7P+YCeEHtWs/Osp2tar78IWBSwg5GOGNJWgxSCaHkUKQJY5ycfMIL+zDtJJ2NdmZmKrvUB3qP4JO+Rn/VPPOy78v82Sik6v4oREKJeKDoUcZbUB6XGIMOcShEgk9lZujQOnox69cO1GRlwASKFdUSc0D/IAnCMVupabUz++NOw/PByKk8lmKPJ+gOgx0QziKA6lLPrSyYQbf67j5l6STIxZxQTqFYnE9F/sVQvdOi9d4kzNlanB6tjTBrZHhtZGI/Hncf7zyUBh0Y6Mk5EjYqnTv3CyJe2cFe4rHEznUWefqCxCTZjIwrgo8m42TeIC7UWs94RayMX81bBLfcW4hwFiuwRSPuRN1RwYt6rhzCyb7pX5BibmxinCVYenILacHWDJOqzLQyX5A4EylLsA4gQEbrEj8gmM+kezwlOVDx0gvzAcGz3qXNXJYFAZA0y2Z/TD8gdvFZRiUAKYpybtLujorUL0Ehx+X3y8n7shbL4LLxzCQsFVl8r2LRZCrbDliUQXsHsVdt4raeNXNxC7H7bn/xp5rre4hLyiEtqDjYyr01Yg7jAVni4KZK/+44hELTLn0A/7YNvEHcuzNt93NlRJXYV4awpBJGFSfCvS9Ys6UT2Iux1toLtY3W9XgmlpaRazVujY0UTshLEHbtuP6ISlPzZdEY3gl5ifWNJeQ4LDAHYXsuX+tkhbzEdus8kvCYAs3DkGPTHCSwY5/mi+25dO/8/v+6PbbzA0TsNCz4ab74ln+YL+cphnG/TLHrrOTfZuX/TOQ/zP0/fbu4+R3mB1RYTHe1ZmN0AAAAAElFTkSuQmCC) |
+
+| lvl | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- |
+| Shield strength (PvE) | 1 000 | 2 000 | 3 000 | 4 000 | 5 000 |
+| Shield strength (PvP) | 800 | 1 300 | 1 900 | 2 600 | 3 500 |
+
+### Decoy detonator
+
+| Field | Value |
+| --- | --- |
+| Name | Decoy detonator |
+| Description | The Decoy Drone gets a short fuse instead of its normal lifetime. If it survives until the fuse runs out, it explodes and deals Area Damage to all enemy ships in range, based on its maximum Hull. If it is destroyed before that, it does not explode. |
+| Red Star Level | 1 |
+| Unlock blueprints | 0 |
+| Type | Passive |
+| Effect range | 100au |
+| ExpiryAOEPctOfMaxHP | 80, 110, 140, 170, 200 |
+| icon | ![icon](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAMAAAAp4XiDAAAAYFBMVEX/sgb/oCD/oiL/piX/qSb/qCb/qCVMaXH/qTT/oy3/pSX/oCX/oiT/oyT/piX/piX/pCT/piX/pib/piX/pST/oyX/pCX/pyb/pSX/pCX/oyP/rij/rCf/tCn/pib/uyqjVCZYAAAAG3RSTlMBEBe3/vfiAAQDmQYlRrHbZs7GqFQ2XO+RfS7LJZ23AAAACXBIWXMAAA7EAAAOxAGVKw4bAAACt0lEQVRIx51WiZarIAyNyuqudWuDzv//5STqVFz63ow5PaUFbsjNJQBo3yxonbRlruREJlVetonWYHeTYA+AdqjkOI7IEKQfshpa2IM2iLUamkiOX6Kv4pwwmMdVL75GGTXAoycI9WW1GLEYmtDqVz9N/UvbsBkKHEWdeRh4t0FMgKoLuMvq3LmcGu7vKgLFgTd1WUO/CsSiJLKGKFndONdQA9ZQQkoee2nrQ6wO1ezJLuuTb6VWv9zFEahwxcBPWLXqliTPZnQc09fqlqZ2qg7ek9cmDDcA/09TL5sEonE40Ae9F+xglmcckrxTy1ozfw4b46z+GW0vhy9isDrNysejzFJt7W8gViexlG4cnZRxcsEQzoiwRofY90hNHZ4xBwgY3Sp0qizbtiyVQ9VqA/+CEPFOCqxnTUibGoXsjkmAfVDmKQQSA8NJNsQKhXiafXC7EtNBzlPeWSb37CIP9HWJ0ZZKKxR95gVP1LJeYJW+99tO/WW0SPdRkEbF0c+m35OIR6Hvb1k7jCgJz03VnxKDZEDhBnOWgXIyOIFDAscSY1fl5QahvnIJYCsx1q/ASWUn1TaapGqxqgpzTyfE1Kc6+VQtRgeREKKbMVRZYJ5uQpSP4FOVzWEIJ9zTAB8hOmH9hghHSv9lgcxkUEZEKE94Slo7RzSC2CGl315VA6UM+44JOd5+TIxaQ7oI56d/Xw3E3fI2Je9Aqz1YDZraKMRjURENOhRdzhLTcg+SAojT4nkZ5PQnxjPd9M7Fi8S8RZwArgerN0Gdemn/lF/CXZW3XE/QePpR9oZprOPHZrlAX2IKhW4O2FdlSTeMb5x6f1PA6VKjvZHnUb4a/YiPAtuLE+bjQfj5HDN7g1+clv8z+LQ+HJydj/G/XxZ/v5JuXHw3rtcbl/idp8KdB8mdZ8+dx9Wvn3DfSXlcTjU9d+EAAAAASUVORK5CYII=) |
 
 ## planet_levels
 
@@ -9895,6 +10094,25 @@ ___
 | This Station can only be placed on a sector with no planets | No |
 | OverrideMinAsteroidDistSquared | 1 000 000 |
 
+### Artifact storage station
+
+| Field | Value |
+| --- | --- |
+| Name | Artifact storage station |
+| Move | 1 000 |
+| Description | Stores Artifacts in your Yellow Star. Can be used to automatically transfer Artifacts to your Quantum Star incoming gate. Upgrade to store more Artifacts. |
+| Portrait | portrait_linkgate |
+| Maximum quantity per system | 1 |
+| Maximum quantity per sector | 1 |
+| ArtifactTransferHydroCost | 2 000 |
+
+| lvl | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Cost | 50 000 | 100 000 | 200 000 | 500 000 | 1 000 000 | 2 000 000 | 4 000 000 | 8 000 000 | 12 000 000 | 16 000 000 |
+| Red Star Level | 5 | 5 | 6 | 6 | 7 | 7 | 8 | 9 | 10 | 11 |
+| MaxStoredArtifacts | 2 | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 | 20 |
+| Upgrade time | 1d | 2d | 3d | 4d | 5d | 6d | 7d | 8d | 9d | 10d |
+
 ## stars
 
 ### Yellow star
@@ -9925,6 +10143,7 @@ ___
 | Sector cooldown after enrich (RS) | 5m |
 | Sector cooldown after genesis (RS) | 5m |
 | RS Public minimum star level | 5 |
+| PurchasedArtifactDRSBonusPct | 50 |
 | icon | ![icon](data:image/png;base64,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) |
 
 | lvl | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
@@ -10076,6 +10295,7 @@ ___
 | JumpCosts_M | 0, 0, 0, 0, 0, 0, 0, 250, 250, 1 000, 500, 500, 2 000, 750, 1 000, 5 000, 1 000, 2 000, 8 000, 1 500, 3 000, 10 000, 2 000, 6 000, 20 000 |
 | JumpCosts_B | 0, 0, 0, 0, 0, 0, 0, 100, 100, 100, 800, 1 500, 1 700, 2 500, 100, 100, 100, 1 000, 2 000, 2 000, 5 000, 100, 100, 100, 5 000, 15 000, 100, 100, 100, 6 000, 16 000, 250, 250, 250, 7 000, 18 000, 1 000, 1 000, 1 000, 10 000, 20 000 |
 | Artifact boost | 100% |
+| PurchasedArtifactDRSBonusPct | 50 |
 | icon | ![icon](data:image/png;base64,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) |
 
 | lvl | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
