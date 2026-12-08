@@ -168,6 +168,7 @@ export const gameCharsLocKeys = {
     MaxNewAsteroids: 'TID_MODULE_GENESIS_MAX_ASTEROIDS',
     MaxNewHydro: 'TID_MODULE_GENESIS_MAX_HYDRO',
     SpawnLifetime: 'TID_DRONE_LIFETIME',
+    DroneLifetimeSec: 'TID_DRONE_LIFETIME',
     DPS: 'TID_FLEET_DPM',
     DPH: 'TID_MODULE_DESCR_DPS_PER_HR',
     DamageRangeWhenNeutralized: 'TID_MODULE_SECONDARY_RANGE',
@@ -262,6 +263,13 @@ export const gameCharsLocKeys = {
     LaserGraceTimesPerST: 'TID_GRACE_PERIOD',
     light: 'TID_LIGHT_MODULE',
     dark: 'TID_DARK_MODULE',
+    ExpiryAOEPctOfMaxHP: 'TID_DARK_DECOY_DRONE_BLAST_STAT',
+    MirrorPiercePct: 'TID_DARK_MIRROR_SHIELD_PIERCE_STAT',
+    MirrorShieldRestorePct: 'TID_LIGHT_MIRROR_SHIELD_RESTORE_STAT',
+    ArtifactTransferHydroCost: 'TID_ARTIFACT_STATION_AUTO',
+    NumArtifactsOnQSGate: 'TID_ARTIFACT_STATION_STORED',
+    MaxStoredArtifacts: 'TID_ARTIFACT_STATION_STORED',
+    QuantumBlueprintsGranted: 'TID_ARTIFACT_POTENTIAL_QUANTUM_YIELD',
 };
 
 
@@ -374,7 +382,6 @@ export default {
     QuantumUpgradeCosts: 'UPGRADE_COST',
     SpeedModifierPct: 'SHIPS_MOVEMENT_MODIFIER',
     FirePlanetShipmentVal: 'SHIPMENT_VALUE_SPAWN_ON_QS_FIRE_PLANET',
-    NumArtifactsOnQSGate: 'QS_GATE_ARTS_STORAGE',
     DNExpeditionTime: 'QS_EXPEDITION_TIME',
     MinArtifactLevelForQuantum: 'TID_QSTAR_INFO_DLG_ARTIFACTS',
     QSHydroBonusPct: 'TID_QSTAR_INFO_DLG_HYDRO_INCOME',

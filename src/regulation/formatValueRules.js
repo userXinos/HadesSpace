@@ -75,6 +75,8 @@ export default [
             'WeaponHealRate',
             'QSHydroBonusPct',
             'QSShipmentBonusPct',
+            'MirrorPiercePct',
+            'MirrorShieldRestorePct',
         ],
         (v) => `${v}%`,
     ],
@@ -177,7 +179,7 @@ export default [
         (v) => !Array.isArray(v) ? t(v) : undefined,
     ],
     [
-        ['ExtraProjectileStrengths'],
+        ['ExtraProjectileStrengths', 'ExpiryAOEPctOfMaxHP'],
         (v) => Array.isArray(v) ?
             v.map((e) => Array.isArray(e) ? e.map((n) => `${n}%`).join(' / ') : `${e}%`).join(' / ') :
             `${v}%`,

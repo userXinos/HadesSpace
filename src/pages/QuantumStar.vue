@@ -8,11 +8,13 @@
 
     <v-data
       :data="QSMemberGate"
+      icon-dir="game/SpaceBuildings"
       :table-opts="{lvlColKey: 'TID_XBL_STAT_4'}"
     />
 
     <v-data
       :data="planetsQS"
+      icon-dir=""
       :table-opts="{lvlColKey: '№'}"
     />
 

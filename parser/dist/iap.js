@@ -189,4 +189,17 @@ export default {
         DisplayOrder: 15,
         SteamPrice: "USD10",
     },
+    QPK: {
+        Name: "QPK",
+        TID: "TID_QUANTUM_PACK",
+        TID_Description: "TID_QUANTUM_PACK_DESCR",
+        GooglePlayName: "com.hadesstar.qpk",
+        Model: "crystal_pack_4",
+        PremiumCurrencyAmount: 3000,
+        IsRealMoneyTransaction: 1,
+        RefPrice: 20,
+        DisplayOrder: 85,
+        SteamPrice: "USD20",
+        IsQuantumPack: 1,
+    },
 };

@@ -174,6 +174,7 @@ export default {
         /(Dark)?RedStar\.CroidMaxDist/,
         /(Dark)?RedStar\.SharedMinPlanet/,
         /(Dark)?RedStar\.MaxShipsInRSSector/,
+        /(Dark)?RedStar\.PurchasedArtifactDRSBonusPct/,
         'RedStar.RSJoinInProgressWindowSec',
         'RedStar.DRSArtifactBonus',
         'RedStar.QSJumpCosts_T',
