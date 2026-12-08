@@ -179,6 +179,7 @@ export default [
     'TimeToLoad',
     'TimeToResearch',
     'BlueprintsGranted',
+    'QuantumBlueprintsGranted',
     'XP',
     'PriceInCrystals',
     'RushCostModifier',

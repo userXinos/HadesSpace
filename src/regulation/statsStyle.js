@@ -38,6 +38,7 @@ export default {
         'JumpCostMiner',
         'JumpCostBattleship',
         'QSHydroBonusReq',
+        'ArtifactTransferHydroCost',
     ],
     crystal: [
         'PriceInCrystals',

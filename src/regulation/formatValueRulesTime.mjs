@@ -5,6 +5,7 @@ export default [
         [
             'UnlockTime',
             'SpawnLifetime',
+            'DroneLifetimeSec',
             'ActivationDelay',
             'ActivationPrep',
             'TimeToFullyRegen',
