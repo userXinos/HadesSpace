@@ -41,7 +41,7 @@ etc; See #yellow_star_sectors
 - Once a ship has departed, you cannot change its course and must wait until it reaches its destination.
 - The Red Star Scanner can detect nearby stars that are going Supernova. Those stars usually have old planets with valuable artifacts, but are also guarded by Cerberus forces.<br>Other players can use their Red Star Scanners to gain access to the same stars.
 
-Collections: 29, entities: 628, fields: 4861.
+Collections: 29, entities: 628, fields: 4860.
 
 ## Content
 
@@ -3495,8 +3495,8 @@ ___
 | EnableQuantum | 1 |
 | Description | The Decoy Drone gets a short fuse instead of its normal lifetime. If it survives until the fuse runs out, it explodes and deals Area Damage to all enemy ships in range, based on its maximum Hull. If it is destroyed before that, it does not explode. |
 | DroneExtraModule | DecoyDroneDetonator |
-| DroneLifetimeSec | 15 |
-| DroneLifetimeSec (WS) | 24 |
+| Lifetime | 15s |
+| Lifetime (WS) | 4h |
 
 ### D_Supress
 
@@ -3534,8 +3534,8 @@ ___
 
 | lvl | 1 | 2 | 3 | 4 | 5 |
 | --- | --- | --- | --- | --- | --- |
-| MirrorPiercePct | 5 | 15 | 30 | 50 | 70 |
-| MirrorPiercePct (QS) | 5 | 10 | 20 | 30 | 50 |
+| Ignores shields | 5% | 15% | 30% | 50% | 70% |
+| Ignores shields (QS) | 5% | 10% | 20% | 30% | 50% |
 
 ### HydrogenUpload
 
@@ -4796,7 +4796,7 @@ ___
 | Expedition time | 1d |
 | DNRushCostsPerHr | 27 778, 55 556, 83 333 |
 | DNRushCostsStagesDurationHr | 72 |
-| Artifact Storage Slots | 8 |
+| Max artifacts | 8 |
 | Unlock blueprints | 150, 600, 3 000, 14 400, 48 000 |
 | Upgrade Cost | 100 000, 500 000, 2 000 000, 8 000 000, 20 000 000 |
 | MaxQuantumLevel | 5 |
@@ -5328,9 +5328,9 @@ ___
 
 | lvl | 1 | 2 | 3 | 4 | 5 |
 | --- | --- | --- | --- | --- | --- |
-| MirrorShieldRestorePct | 15 | 25 | 40 | 60 | 100 |
-| MirrorShieldRestorePct (QS) | 5 | 10 | 15 | 20 | 30 |
-| MirrorShieldRestorePct (BS) | 5 | 8 | 12 | 17 | 23 |
+| Shield restored | 15% | 25% | 40% | 60% | 100% |
+| Shield restored (QS) | 5% | 10% | 15% | 20% | 30% |
+| Shield restored (BS) | 5% | 8% | 12% | 17% | 23% |
 
 ### HydrogenUpload
 
@@ -8959,7 +8959,7 @@ ___
 | Unlock blueprints | 0 |
 | Type | Passive |
 | Effect range | 100au |
-| ExpiryAOEPctOfMaxHP | 80, 110, 140, 170, 200 |
+| Expiry blast (% of hull) | 80%, 110%, 140%, 170%, 200% |
 | icon | ![icon](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAMAAAAp4XiDAAAAYFBMVEX/sgb/oCD/oiL/piX/qSb/qCb/qCVMaXH/qTT/oy3/pSX/oCX/oiT/oyT/piX/piX/pCT/piX/pib/piX/pST/oyX/pCX/pyb/pSX/pCX/oyP/rij/rCf/tCn/pib/uyqjVCZYAAAAG3RSTlMBEBe3/vfiAAQDmQYlRrHbZs7GqFQ2XO+RfS7LJZ23AAAACXBIWXMAAA7EAAAOxAGVKw4bAAACt0lEQVRIx51WiZarIAyNyuqudWuDzv//5STqVFz63ow5PaUFbsjNJQBo3yxonbRlruREJlVetonWYHeTYA+AdqjkOI7IEKQfshpa2IM2iLUamkiOX6Kv4pwwmMdVL75GGTXAoycI9WW1GLEYmtDqVz9N/UvbsBkKHEWdeRh4t0FMgKoLuMvq3LmcGu7vKgLFgTd1WUO/CsSiJLKGKFndONdQA9ZQQkoee2nrQ6wO1ezJLuuTb6VWv9zFEahwxcBPWLXqliTPZnQc09fqlqZ2qg7ek9cmDDcA/09TL5sEonE40Ae9F+xglmcckrxTy1ozfw4b46z+GW0vhy9isDrNysejzFJt7W8gViexlG4cnZRxcsEQzoiwRofY90hNHZ4xBwgY3Sp0qizbtiyVQ9VqA/+CEPFOCqxnTUibGoXsjkmAfVDmKQQSA8NJNsQKhXiafXC7EtNBzlPeWSb37CIP9HWJ0ZZKKxR95gVP1LJeYJW+99tO/WW0SPdRkEbF0c+m35OIR6Hvb1k7jCgJz03VnxKDZEDhBnOWgXIyOIFDAscSY1fl5QahvnIJYCsx1q/ASWUn1TaapGqxqgpzTyfE1Kc6+VQtRgeREKKbMVRZYJ5uQpSP4FOVzWEIJ9zTAB8hOmH9hghHSv9lgcxkUEZEKE94Slo7RzSC2CGl315VA6UM+44JOd5+TIxaQ7oI56d/Xw3E3fI2Je9Aqz1YDZraKMRjURENOhRdzhLTcg+SAojT4nkZ5PQnxjPd9M7Fi8S8RZwArgerN0Gdemn/lF/CXZW3XE/QePpR9oZprOPHZrlAX2IKhW4O2FdlSTeMb5x6f1PA6VKjvZHnUb4a/YiPAtuLE+bjQfj5HDN7g1+clv8z+LQ+HJydj/G/XxZ/v5JuXHw3rtcbl/idp8KdB8mdZ8+dx9Wvn3DfSXlcTjU9d+EAAAAASUVORK5CYII=) |
 
 ## planet_levels
@@ -10095,6 +10095,7 @@ ___
 | Portrait | portrait_linkgate |
 | This Station can only be placed on a sector with no planets | No |
 | OverrideMinAsteroidDistSquared | 1 000 000 |
+| icon | ![icon](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAsCAMAAAAQPRtoAAADAFBMVEVMaXEDAwMPEA8VGRUJBwgZGBoKCQoXEBANEhIrLikhICE0OTILCwsGBQcTFRQeKSspLCwcHBwjIiEaGxonJyUbHxsRExELDQwVERVLVEc3ODZGSUg3NTYUERASERIKCwwHBQgqLSgJCwgFBAQEBAUEAwUNDg0HBggnKChfX10wMDAyMzMeHx8NDQ8eHh4SEhAHCAg5RDV4j3BDREJpfGQBAwEaGxoeJCUTFBMMEAssLi4CBAJea1ozPzAlJiY9QD1JUE1CTU5YaVNZYFYdIxoyNzBISksWGBUzNTBRUlFLV1tES0w5OzgtMiogJSYjGxwzMS9YdlyiwJktMytAOzqhuqJzgW5VW1NfYV9MT0tRWU5ydHIYGxf///////////wHBQj///kcHR3///YkJSTt/+X+//MHCwcVGRPm/uAYIBUYGBnW/8/q/+AcJBnR/7Tm/8hphWH4//Ha/9MOEg2n4qYODxMzSS3y/+c0QTEtLy85PD7Z/rw6UTPh/9hdc1bN/cc0OjIpMyXy/uv+//D+/+n7/90rKyvi/8RCXjpJaUBXbk9EVj8sMioHCQ7d/tZwi2ut6KxieVxRXE33/+36//BJXEUBAQEhLhz8/+UuPin0/97z/9S08ptpkluf2p6/+Lw+TzlliW76//XF+8BceF9vlnb6//jk/9uLvY8fKB/1/+tcblY7QjhOTk9VVlTJ/a2h4oue24iY0oMqOyRxoGLP9rMvNyxHVENBUT2OwZG587aCrodOZk04RjSGuon0/vGTzJVVZVKCtIdBTDwnLCavx6dJTkclMh/I1sLs/8679aKz5Zx8rmy08LGEsYLh/9uj3qB2oH6Qx5PS/8ud05+777nG9MOJtI3d89Jha1/V+869y7Z9jHmcv5w9Pz6WzYVbW1uDtnJfhVOq8JPC/Ken5JGw35d4m2+Wz5p8qoPM5sGFlX6LmoS2y65SbUjm9t6huZpzdnO3+J3C8KjD7ah4oXei25qBm37Y7cy507KMnIav+JeIwXWv46HH/LqUK5ccAAAA73RSTlMA/gYa/v1MAQMC/oX95b8UDfyo60sj/df+/Tz9/n5B7DWAzbf3m8dr4f3+pS2Pc/Xw6P3+/qVY1qn56tz+8vfy3GH9/vaR5Pz4/t7Gzrqy+bj+/t77/v6k073n4dn//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////l0ipxIAAAAJcEhZcwAACxMAAAsTAQCanBgAAAXPSURBVEjHfZZ1UBtpGMYXSNgEEiBQgheKS4vXjasctfOeTyaekBAiQARIcAnu7oXiVlwLFClapS6p61Wucn4zt0mYm5YA75/f7m+efV77FgCWBBIEANPvDx3yOeziqgvKD5DAqgEiAYSpi1dLS2urM8l/9xEXbUPoDFwFQICA6WFn2cFWp4MUY5T53YNOXrv3a6wiBEKAS5iMIrvr5JTgbJ7Q6uRzt8VMts1VD0CuROitOxBmjt3u8qNHCJuS0PLmB01tnxazMGfHNQBieUL9S3NnDFrH56edBVNTBcxmEzMzRxv9T82OhoZuWo4BEYB2KEbN+oiJSVNWVkbG8aGIU9nZe08b2Gzz8grdtZwOCBG++Vq7x/M8f71d39/fP3jh2PFT2Xuvn3YjhR1N2LV2qR8ojdqh2HxKVLM3BIzyM88MZJb3K6Drrb4kmXnCNlPg41wjgU+csflaUc2/TF4dvZxOjRkJpLKqM+trIOh6tl+DzJmiv0QGBHQ3GGGimv+evMoPr8LJgygKCKo+P1bj3bTDhGlgb6cOLK0oElgHabysvxyDwxPxOBw+MIaaHrRQcekZr2nHaaymqn0kYLhz/MVfo1eUEsoYYdQFBPHHMiJ2hNgjQFVk/7j388yPCCgCcxrTM8/yIrJTVWRAQMNj6OsbkYF4/MdMlShgofxJ1p7xz1RFtPs8r6Uz8GSldTKNTFTCVVRGxTCvqTdqSTGhhHnkTVLTayERPBEXG9/9XlwSq2QCRUHlGXtMovQ/RECEOrA+JOI5gwG9QY6nFZbMld2f75hRIvjcgDO/JZv0bEYg1RGK0QEREIwA1oRk/UltJONp8TMz3MdliUJhUgd3kWmsPpvcm2qgIa8lqJTSWOuq79jDC4jJpcVxpdKHj+4nJQo72ZJHxcoU0CKHk/tSKZu3WGxarwu9b7jJ1QBOIlGiPakiWmy8uE3aXiYRds29L5sq4xCVCOtiRGUqRUsLQ4LrrFEHdEgYEgmOoRTcuhbemCN+W8rteNUpfMzldhcJS2MVCJk1mtUbNUGBIAoF+j4df7g/HIOhNLx4zaoTtZ1o58wlFkgec6XdnUXtIqWZ8HJeSs+EFgYOhaUGoKHpsF2NTvdvuBVzg9UofnDiwex8orDrXXcXU9KxaIbK51Wyg2EEKGzWqsvt61o52BlNeMekswJK3pY+fDj7b5IwKamzILF9RomI+LwUNt16o4Wmod4HSU7d85qxEFTMeTDLkb7rSoJyltjVHbeocp6Xx4a+CPw/yYpSpuZdo96oE5WUdsyKi+fu3ZufvyOOV7YP/tyd+ykkawRisZSLDaP3TchLIoOWEyduv1MqLuG0cTgzhWT8Yl3uRZz03bKklaEBC8kgjlQRc+OgpJ3gFhYXxpGVVcHT0n8vexWNXasyyBoeKdM4Ko5GLmz751GpNC6WRiRDTVqbkxt+5klyH1tnmTnWPumJYzDIucRcDkcqjY9T+KCG1wUNnE1OifZTnWT5IEsmcVfqRFBzFscXKupeey5yIZI/GFFZxNQBVdey3I3kJu5y9TlGIE6xL8g5DNZCxdOaoZPRzK0qm0+xlKz3FUmmay9lsgKqFuckqKJ88FhvT4Mf3dJ+o57q6vNHBTcUSW6O3B7mR8bU4omB4QOXxmqO902xg9XS/FEEO9UNuw5i2NGd301PD47xKyKrB87XXzg2FAJJ5KeRjAmWViqfBnkxRtGx+5jRt25+e/Xi04vDz2q+qoxmBsNs6XA4wV2VkDePBSRvbe8WPNHblPFH1lBeXxEbS0dvNCJ9AbPVXOGC0RegCGgj9Fb3rewCpp8f3dZ9u42NJQlDWJ5QNJqFW1qamq2BkZu/7wGZ2ZufNTegBQIBwWgFQnGDm24wFqihgrHGgglZQsIutAAmSEM7qK9EKC/x9Z+nEWAwGEoNinyYMcHdQhdAIlb5VZA/tLJDwRRDS0Db2zkYQmfg6v8XCCiXVvqOmx11tjgoCq4C/Af6YGNM+S07fgAAAABJRU5ErkJggg==) |
 
 ### Artifact storage station
 
@@ -10106,14 +10107,14 @@ ___
 | Portrait | portrait_linkgate |
 | Maximum quantity per system | 1 |
 | Maximum quantity per sector | 1 |
-| ArtifactTransferHydroCost | 2 000 |
+| Quantum transfer | 2 000 |
 | icon | ![icon](data:image/png;base64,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) |
 
 | lvl | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Cost | 50 000 | 100 000 | 200 000 | 500 000 | 1 000 000 | 2 000 000 | 4 000 000 | 8 000 000 | 12 000 000 | 16 000 000 |
 | Red Star Level | 5 | 5 | 6 | 6 | 7 | 7 | 8 | 9 | 10 | 11 |
-| MaxStoredArtifacts | 2 | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 | 20 |
+| Max artifacts | 2 | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 | 20 |
 | Upgrade time | 1d | 2d | 3d | 4d | 5d | 6d | 7d | 8d | 9d | 10d |
 
 ## stars
@@ -10146,7 +10147,6 @@ ___
 | Sector cooldown after enrich (RS) | 5m |
 | Sector cooldown after genesis (RS) | 5m |
 | RS Public minimum star level | 5 |
-| PurchasedArtifactDRSBonusPct | 50 |
 | icon | ![icon](data:image/png;base64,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) |
 
 | lvl | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
@@ -10298,7 +10298,6 @@ ___
 | JumpCosts_M | 0, 0, 0, 0, 0, 0, 0, 250, 250, 1 000, 500, 500, 2 000, 750, 1 000, 5 000, 1 000, 2 000, 8 000, 1 500, 3 000, 10 000, 2 000, 6 000, 20 000 |
 | JumpCosts_B | 0, 0, 0, 0, 0, 0, 0, 100, 100, 100, 800, 1 500, 1 700, 2 500, 100, 100, 100, 1 000, 2 000, 2 000, 5 000, 100, 100, 100, 5 000, 15 000, 100, 100, 100, 6 000, 16 000, 250, 250, 250, 7 000, 18 000, 1 000, 1 000, 1 000, 10 000, 20 000 |
 | Artifact boost | 100% |
-| PurchasedArtifactDRSBonusPct | 50 |
 | icon | ![icon](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAMAAAAp4XiDAAADAFBMVEVMaXH3mGn9m1X9pV70jGHzjWDweFbqdmzrflnxpIf4wKbwn3nzj2L3jWL/6tjxmmv2lmr1jGL5zrT4eVf1jGv3r4P4nWz6nmj9sGb7jlv/gEb/kkv0rYnye1b0pnr1pHX/5GT8ilLzcVH0eVT1flr0po7ynHH1h1/0n232nGz3qnL1p3/5f1j5nWr8klv9iE79klP/sF3/llH/olb/mkn0lGf0pIz0oXb3qHb4rnT3fFf4i2L4kGT5il73kGL5kF39uGz+q2H+t2P2sJj2n2n2kGT3hl74c1H4tH77zHX5qWn7iFj7tGz8zXr+xGn8mFv+nVD6lV71cVD2d1T2dlX2k2X4uoD3tpb2mWv4sGr6qW74pGz5tnj6dlH5omj7sWv8gFP8gE75kmH7pmf/ez31c1P2hWD2lGr6zY/7dE/7zqH6gVj84438vF39d0j+13b7o2H7nV38lFP7mmD0q4X3uaD82WT5xXv6dE785pz4l2H984v2toH7jln/4Xr/94///wr//4b/egr//m///3f/ZxT//5n//4///6T/XQb//33//5z/igz/bhj//5X/7G7/cx3//1P/aQz/bgz/hQn//6j//6D/skn/kDP/kir/cgj/lgr/WQn/chP/3lL/rUP/gBr//5L/Ygj/u0r/YBD/iS//lzT/xFL/aAX/51T/dgz/fRT/gQn/kxn/nTr/t1P/pT7/rFL/ylH/1U7/72b//4L/93D/n07/2RH/hCP/iyX//mb/9Vr/oEP/zkn/11j/z1T/vlD/4Fv/zV3/xkf/qUj/pwz/nwr//xT/jwr/eiL/fSj//lz/71D/9WD/pEf/uUP/+Xj//67/+Gb/8Q3/tgv/qxj/iB3/bB7/qCv/2FD/p1P//4r/xwn/+Qr/1Cr/uCn/pSD/9kz/nib/gyr/sjT/wEL/qjj/3kn/jUL/7V//vg3/mBH//Bz/+jv/5wv/thv/nxT//ir/0kH/nzD/uDr/hj7/8Hj/+YH/sAr/xRn/5Cn/mD7/0Av//0T/xDndJZoLAAAAgHRSTlMAnfbzID0aAQsEDSdRnQdDamQTnROZo9H21Pz+NipsfP3vPUhxchhaZoSfX8K74fn3/v38/i9AU4ixr6auu4/D9/z+mpCGkru749Dh7fH+6/vSaHyIfMO5d8PXrc3KxuLk7s7g/ldtc97j4tL08vX87eHu2YrA9tbT9rP9eOn6/g7K/V0AAAAJcEhZcwAACxIAAAsSAdLdfvwAAAgsSURBVEjHdZYHVBPpFscDCWRCb9I7iPSOCIIidkXFuvZe9q3r2vZtfYX0mIQkEEghkBACRCAQWkKHgPRepBcBKYK9113fF9Tj6mPvyZlzMjO/+X//O9/ce2Gwz4HSgSGRMJiODhIyckIgnIwMIPB34dyHwyKhoQM4SHO5WqCbs7O1m5ubboA6hFq4Xwe1OKJjACHUtPRWuKzS1jY21lZxXbFfX8seAYErGovdDx6Fsgx03rtK2yPU3Wzn1VNmO008QrQ37N7lYAUZLCaChCGddK2XqPy22szzip23qqoPHA7f4WnmHmy4Z5eW5iJmgIRmoI2rx07PK6r+Rf4ddexqaV5RpJ+33fEjGw03nLHSgCG/JiBL6xWHjl5WtXgn6KytrRzi8/kKMTvPf878xPHzwXvOqUFfMkiYwfKlS4K2wCMrcmfutPVgcTKZjIyTz/NrK+bMzU/8Eqp99ksGaABi0+YL7M7KjHIckUIikVjx8SQWTdbD75w7be7lGartaP8FowGIfZt/yi9oK8PRKEL0qy46nf7y1QghnoVur6yYs1D1dDd0VPtLplGWSsK2bXISS2ARcfN8RTVbUMcW36DLKN0UbIaow8L7+EaVc1afZJAwJzewKtvJmBgci0IuG+oU5KRz0tLSc3KlSoiEbq8tsvDy9Fh/Rv0TA+naBP38U0ZMK5lExM5XPp8efMadKimdmuLkdIiq5EQSsT2/yMLbbOVuBwPkBxFNZ9cDF/LbYpRE+dPpwYnxiWQGA/xa0jjvOsSFMsCILLxOHFm5N+Cj90CXQ8cuKCZx8UJszINbg9nZfY+bmPisaAajuSXtXYXUFk1CZ9RZeP/bfY8DtIBoWhubRFTzyygUQDx525dNpVKbMMysrOhoRvNUWnpuNV3IwlYN+9odMdRHKN2g1Fw8Tvnkl6NZ5PI7b5/cf8OLk0gwmAQJJikJQC2AEXexCD1if++tIXvVUAAx0lq1+lJeQRmB2F7wfvzW/fu9VIlEkonBZMbG4vH4gea0HEHNSDe5Ji9yx2rtZU5gXQi9lTtV8/g4Am5oZnzi8ZvGsd4malOcJDOBGQsCH93MzamWd5N6qiNVzVaeRQDEav9vlyPZGURa4czs7ezse6NjY6P1DTxqnASTcD0l5VpqdAk3p0rYjRX7+24NdrRSWlkfusNfVE4bqZpNL03OovJGo6IejvbWP+bFAeRaYgo+uZQj6oonF/j7eoaut0fBIGDlin9tD42cD4gkJqapoTgqKurmH70N1LhMIBMbnVyalkuPH8mo892xehVIs9GyDSdVOypxBLmI28xgMjMlvNc3o5TQ3YYmwMQyk/q53NwaChEgcBNjPU2Yur72TtU6PplAZ3NLkpOSMjHUhj+iPjJUYCc2qf/2YK5CSMxgF5kePHTuI9IBEkYXcEr7k7MyMXENvWMLTHF9E3g/sUnJJbefi9EjbZ1+cBMVfXVljs1U64YAwuaUZvdnMRMkvPriBWTsLi8OvJ7k5BLudAF6pFw0bAoQBMzSJuQqfHiITJGz09O5wD8TQ+X13vwow6NSs7P7S7izGURZBnvY9KAxUFHahw8rcJSu/Nn0kuYkPDMTI+H1Pvzgpv7evb6J7NJnnYU0XGWHH3yLyjIjZZKPwvMUWAq6KpfTwojGx8Yq1/Z69OFYY+PDu333Jm5znz0vkNOwtR1+EQfWaUELu3JHpLiHQrNlAwSPT0lJuZ4gaeLVj95sbCx+9KhvYnC6s0ZGa+8sAoiLGkq5YUIu+0nnhfFd1TlTDHzqNRDXmQkgca+LG+8Xv3k0OD1TWUggtgmK1pwKsglAwj6kbLgKfGC2Ak5JdGritcTEaynXryfE3asHzK3x8feVGWQS+Y4gD+RYT7ktgX93O19pIQHIcKYGUhNBLChlUh/3Fd9/cuvpU34ZjVZeKw2POKq0Aval/e7grd5Fiq54mm0FQACTAojE2KSs7L5Hb588eDDZKqNg74i3hx3btEJX2W5giF2G5+0sKqpkLPSNdwx8ND41FZ+amBqdldx/e/zWgz//bMVRZDEFNy5uO+xqran8KmGQwwb3415zdXw05WV12sDAAB5geEZzCffZ4PT7yZhWHIHY2lZ18eK3m1x0NRaqEirA0fDICfMXAr6MCHZNWktzM2OAUZrGycl9PsMvw8pYhLKYcvrLbfuWOGt+rK+Qw+7gX34wf5E7JEPTFaKKHG5LC+fZ7KyALa7BkmkkGjamFfv7999+Y6MLfSqw6mf2bPzHD6dPVxTI0Wh6Tb6oTiCYeVqrqCrECeO7R8rA2v7763ffrHVz+lz7rRwNlcyLnNpCNE346iXd1na+vVBOFrK6WeTWyXLs779+98+11pY6n0s/ZL8LMF7mL96JarqErHgWgUikUUCLoZBb24YU9FffA2KpJeqLlmTvaOi+1c7cfK4uf16OFhIAQKGhse38SpF0+3+Aj7VLl2t81SrtHVVCz9t5eVkUSW/UFPb0yOU98zUKsTQvL3z7tp8XCOTX7VX37PqQk1vtVH39fMJvgBCLpdLhPJ9w07DNh4N+tLaE/r/vQ1bLXIyDT169BF8Ttn17uI+PT/iaNaamEce27FtiE6iJgi3S+JHqgXrrVUJWm5yK2LYtLMzUNCzi0rEtB4JcV/xL1wkJQy42XmgYIBz0964zPrTp8OEtBw+amBz1CHJdZ+Osa2nwN5MSCmREOfbo7/9xiauKsbGKyjoXG2stNQSEMvib0QqFUj4KBakH6Lo56+vp6S/TUgvQVA5XYERbHPk8rqEMnNQRCHUjaMEzOIf866D0P/uLy08boOSTAAAAAElFTkSuQmCC) |
 
 | lvl | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
