@@ -41,6 +41,11 @@ export default {
             "Home_Star_18_P",
             "Home_Star_19_P",
             "Home_Star_20_P",
+            "Home_Star_22_P",
+            "Home_Star_23_P",
+            "Home_Star_24_P",
+            "Home_Star_25_P",
+            "Home_Star_26_P",
         ],
         YSCommonVariations: 9,
         SecurityRating: 0,
@@ -169,6 +174,7 @@ export default {
         DRSArtifactBonus: 100,
         MaxShipsInRSSector: 50,
         RSEnrichMod: 8,
+        PurchasedArtifactDRSBonusPct: 50,
         Influence: [
             null,
             [0, 150],
@@ -471,6 +477,7 @@ export default {
         LPBC: [null, null, null, null, null, null, null, [1, 1], [1, 1], [1, 1], [1, 2], [1, 2], [1, 2]],
         ArtifactDRSPoints: [null, null, null, null, null, null, null, 1, 2, 4, 6, 10, 20],
         DRSArtifactBonus: 100,
+        PurchasedArtifactDRSBonusPct: 50,
         Influence: [
             0,
             0,
